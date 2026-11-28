@@ -1,3 +1,4 @@
+#define __USE_MINGW_ANSI_STDIO 1 /*Força o dev c++ a aceitar e printar uma variavel maior que 32 bits*/
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -314,8 +315,7 @@ int main(){
 					system("cls"); /* Limpa a tela no Windows */
 					
 					if(decimal_para_octal > 0){
-					    /* Nota: fazer cast para (unsigned int) pode truncar um long long int grande */
-					    printf("Seu numero para transformacao e: %lld", (unsigned int)decimal_para_octal);
+					    printf("Seu numero para transformacao e: %lld",decimal_para_octal);
 					    printf("\nE esse e seu numero transformado: %llo\n", decimal_para_octal); /* Imprime em octal com %llo */
 					} else {
 						decimal_para_octal = decimal_para_octal * -1;
@@ -499,7 +499,7 @@ int main(){
             printf("\nDeseja realizar outra conversao? (s/n ou sim/nao): ");
             scanf("%15s", resposta_nova);
             if (strcmp(resposta_nova, "s") == 0 || strcmp(resposta_nova, "S") == 0 || strcmp(resposta_nova, "sim") == 0 || strcmp(resposta_nova, "SIM") == 0) {
-                continue;
+				continue;
             } else if (strcmp(resposta_nova, "n") == 0 || strcmp(resposta_nova, "N") == 0 || strcmp(resposta_nova, "nao") == 0 || strcmp(resposta_nova, "NAO") == 0) {
                 break;
             } else {
