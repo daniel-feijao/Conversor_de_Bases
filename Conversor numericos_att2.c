@@ -492,21 +492,26 @@ int main(){
                     break;
             }
 
+          if (opcao == 0) {
+                break;
+            }
 
-            /* Pergunta se deseja fazer outra convers?o dentro do la?o 'do...while' */
-            printf("\nGostaria de fazer mais alguma conversao?\n");
-			scanf("%9s", resposta_nova);
-			if(strcmp(resposta_nova, "sim") == 0 || strcmp(resposta_nova, "SIM") == 0 || strcmp(resposta_nova, "s") == 0 || strcmp(resposta_nova, "S") == 0){
-				continue; /* Volta para o inicio do 'do...while' */
-			} else if (strcmp(resposta_nova, "nao") != 0 || strcmp(resposta_nova, "NAO") != 0 || strcmp(resposta_nova, "n") != 0 || strcmp(resposta_nova, "N") != 0){
-				continue; /* Sai do 'do...while' */
-			}
-			else{
-				break;
-			}
+            printf("\nDeseja realizar outra conversao? (s/n ou sim/nao): ");
+            scanf("%15s", resposta_nova);
+            if (strcmp(resposta_nova, "s") == 0 || strcmp(resposta_nova, "S") == 0 || strcmp(resposta_nova, "sim") == 0 || strcmp(resposta_nova, "SIM") == 0) {
+                continue;
+            } else if (strcmp(resposta_nova, "n") == 0 || strcmp(resposta_nova, "N") == 0 || strcmp(resposta_nova, "nao") == 0 || strcmp(resposta_nova, "NAO") == 0) {
+                break;
+            } else {
+                break;
+            }
 
-        } while (opcao != 0); /* Se o usuario digitou 0 e respondeu "sim" acima, o 'do...while' ainda repetiria uma vez */
+        } while (opcao != 0);
 
-        strcpy(resposta, "não"); /* Garante que o 'while' externo encerre apos sair do 'do...while' */
-  }
- }
+        strcpy(resposta, "nao");
+    }
+
+    printf("Programa encerrado.\n");
+    return 0;
+}
+ 
